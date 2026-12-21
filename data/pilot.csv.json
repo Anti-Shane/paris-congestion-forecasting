@@ -1,0 +1,10 @@
+{
+  "dataset": "comptages-routiers-permanents",
+  "licence": "ODbL 1.0",
+  "producer": "Ville de Paris, Direction de la Voirie et des Déplacements",
+  "source_url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/comptages-routiers-permanents/exports/csv?select=iu_ac%2Clibelle%2Ct_1h%2Cq%2Ck%2Cetat_trafic%2Cetat_barre%2Ciu_nd_amont%2Ciu_nd_aval%2Cgeo_point_2d&where=within%28geo_point_2d%2C+geom%27POLYGON%28%282.368+48.888%2C2.399+48.888%2C2.399+48.904%2C2.368+48.904%2C2.368+48.888%29%29%27%29+and+t_1h+%3E%3D+date%272026-08-03%27+and+t_1h+%3C+date%272026-11-02%27&order_by=iu_ac%2Ct_1h",
+  "start": "2026-08-03",
+  "end_exclusive": "2026-11-02",
+  "sha256_csv": "e84eab094c0075b717ca28938f09bc842e69142ef24f0f1d92a28971737d5222",
+  "rows": 220014
+}

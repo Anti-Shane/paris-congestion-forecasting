@@ -1,0 +1,1273 @@
+{
+  "seed": 37,
+  "epochs": 10,
+  "device": "mps",
+  "torch": "2.9.1",
+  "sklearn": "1.7.2",
+  "main_budget": 3,
+  "positive_weight": 9.285804113707501,
+  "architecture": {
+    "lstm_units": 32,
+    "layers": 1
+  },
+  "data": {
+    "source_rows": 273870,
+    "source_arcs": 102,
+    "conflicting_arc_hours_masked": 0,
+    "arcs_after_coverage_filter": 49,
+    "distinct_feature_arcs": 45,
+    "aliases_removed": {
+      "4839": "1513",
+      "6452": "6451",
+      "6462": "6461",
+      "1728": "1727"
+    },
+    "scored_arcs": 20,
+    "scored_road_details": [
+      {
+        "arc": "1503",
+        "name": "Bd_Serurier",
+        "lat": 48.88883051468418,
+        "lon": 2.395665037346987,
+        "connected": [
+          "1516",
+          "1505"
+        ],
+        "nearby": [
+          "1802",
+          "5386"
+        ],
+        "training_coverage": 0.9940476190476191
+      },
+      {
+        "arc": "1505",
+        "name": "Bd_Serurier",
+        "lat": 48.8901422986812,
+        "lon": 2.395358469298637,
+        "connected": [
+          "1515",
+          "1503"
+        ],
+        "nearby": [
+          "5364",
+          "1517"
+        ],
+        "training_coverage": 0.9946428571428572
+      },
+      {
+        "arc": "1507",
+        "name": "AI_Pantin",
+        "lat": 48.88809269154335,
+        "lon": 2.3961532746234946,
+        "connected": [
+          "1516",
+          "1505"
+        ],
+        "nearby": [
+          "1802",
+          "5386"
+        ],
+        "training_coverage": 0.9940476190476191
+      },
+      {
+        "arc": "1513",
+        "name": "Av_Jean_Jaures",
+        "lat": 48.88867414083534,
+        "lon": 2.3924637859470663,
+        "connected": [
+          "1514",
+          "1515"
+        ],
+        "nearby": [
+          "6556",
+          "1503"
+        ],
+        "training_coverage": 0.9976190476190476
+      },
+      {
+        "arc": "1514",
+        "name": "Av_Jean_Jaures",
+        "lat": 48.88858469230206,
+        "lon": 2.3925103656914857,
+        "connected": [
+          "1513",
+          "4898"
+        ],
+        "nearby": [
+          "6556",
+          "1503"
+        ],
+        "training_coverage": 0.9976190476190476
+      },
+      {
+        "arc": "1515",
+        "name": "Av_Jean_Jaures",
+        "lat": 48.88913245428171,
+        "lon": 2.3942382614531392,
+        "connected": [
+          "1516",
+          "1505"
+        ],
+        "nearby": [
+          "5386",
+          "1802"
+        ],
+        "training_coverage": 0.9940476190476191
+      },
+      {
+        "arc": "1516",
+        "name": "Av_Jean_Jaures",
+        "lat": 48.88904519694505,
+        "lon": 2.394287888300436,
+        "connected": [
+          "1515",
+          "1503"
+        ],
+        "nearby": [
+          "5386",
+          "1802"
+        ],
+        "training_coverage": 0.9946428571428572
+      },
+      {
+        "arc": "1743",
+        "name": "Bd_Macdonald",
+        "lat": 48.898850561385444,
+        "lon": 2.375336264338707,
+        "connected": [
+          "1744",
+          "5872"
+        ],
+        "nearby": [
+          "5380",
+          "5369"
+        ],
+        "training_coverage": 0.9922619047619048
+      },
+      {
+        "arc": "1754",
+        "name": "Av_Pte_Villette",
+        "lat": 48.89916840814044,
+        "lon": 2.3873352202127016,
+        "connected": [
+          "1753",
+          "1765"
+        ],
+        "nearby": [
+          "5382",
+          "5367"
+        ],
+        "training_coverage": 0.9386904761904762
+      },
+      {
+        "arc": "1765",
+        "name": "Bd_Macdonald",
+        "lat": 48.898440125288424,
+        "lon": 2.3848029634822216,
+        "connected": [
+          "1750",
+          "1754"
+        ],
+        "nearby": [
+          "1764",
+          "1757"
+        ],
+        "training_coverage": 0.9541666666666667
+      },
+      {
+        "arc": "4898",
+        "name": "Av_Jean_Jaures",
+        "lat": 48.88827410028894,
+        "lon": 2.3913234381839272,
+        "connected": [
+          "1514",
+          "6556"
+        ],
+        "nearby": [
+          "1516",
+          "1515"
+        ],
+        "training_coverage": 0.9946428571428572
+      },
+      {
+        "arc": "5365",
+        "name": "PE_Zenith",
+        "lat": 48.89515035814033,
+        "lon": 2.3948644688480494,
+        "connected": [
+          "5366",
+          "5364"
+        ],
+        "nearby": [
+          "5385",
+          "1800"
+        ],
+        "training_coverage": 0.9619047619047619
+      },
+      {
+        "arc": "5366",
+        "name": "PE_Cloture",
+        "lat": 48.89875898727321,
+        "lon": 2.3934332875249105,
+        "connected": [
+          "5365",
+          "5367"
+        ],
+        "nearby": [
+          "5384",
+          "782"
+        ],
+        "training_coverage": 0.9625
+      },
+      {
+        "arc": "5384",
+        "name": "PI_Cloture",
+        "lat": 48.89868823220737,
+        "lon": 2.393102826791801,
+        "connected": [
+          "5385",
+          "5382"
+        ],
+        "nearby": [
+          "5366",
+          "782"
+        ],
+        "training_coverage": 0.9726190476190476
+      },
+      {
+        "arc": "5385",
+        "name": "PI_Zenith",
+        "lat": 48.894842963664914,
+        "lon": 2.3946291324630367,
+        "connected": [
+          "5384",
+          "5386"
+        ],
+        "nearby": [
+          "5365",
+          "1800"
+        ],
+        "training_coverage": 0.9732142857142857
+      },
+      {
+        "arc": "6446",
+        "name": "Av_Flandre",
+        "lat": 48.889474504032655,
+        "lon": 2.3755254883135253,
+        "connected": [
+          "6447",
+          "6451"
+        ],
+        "nearby": [
+          "6453",
+          "6674"
+        ],
+        "training_coverage": 0.9970238095238095
+      },
+      {
+        "arc": "6447",
+        "name": "Av_Flandre",
+        "lat": 48.88960868696576,
+        "lon": 2.3753004497972285,
+        "connected": [
+          "6446",
+          "6454"
+        ],
+        "nearby": [
+          "6453",
+          "6674"
+        ],
+        "training_coverage": 0.969047619047619
+      },
+      {
+        "arc": "6449",
+        "name": "Crimee",
+        "lat": 48.891428172949986,
+        "lon": 2.3758636059596947,
+        "connected": [
+          "6451",
+          "6447"
+        ],
+        "nearby": [
+          "6453",
+          "6461"
+        ],
+        "training_coverage": 0.968452380952381
+      },
+      {
+        "arc": "6451",
+        "name": "Av_Flandre",
+        "lat": 48.89083287760084,
+        "lon": 2.3772314145432016,
+        "connected": [
+          "6454",
+          "6449"
+        ],
+        "nearby": [
+          "6674",
+          "6461"
+        ],
+        "training_coverage": 0.9976190476190476
+      },
+      {
+        "arc": "6454",
+        "name": "Av_Flandre",
+        "lat": 48.89096378642731,
+        "lon": 2.3769805476123818,
+        "connected": [
+          "6451",
+          "6453"
+        ],
+        "nearby": [
+          "6674",
+          "6461"
+        ],
+        "training_coverage": 0.9666666666666667
+      }
+    ],
+    "folds": {
+      "train": {
+        "road_hours": 32012,
+        "forecast_hours": 1670,
+        "arcs": 20,
+        "events": 367,
+        "eligible_before_label_check": 32266
+      },
+      "validation": {
+        "road_hours": 8137,
+        "forecast_hours": 477,
+        "arcs": 19,
+        "events": 134,
+        "eligible_before_label_check": 8366
+      },
+      "test": {
+        "road_hours": 8168,
+        "forecast_hours": 503,
+        "arcs": 19,
+        "events": 152,
+        "eligible_before_label_check": 8535
+      }
+    }
+  },
+  "models": {
+    "LSTM local": {
+      "selected_epoch": 9,
+      "validation_ap_by_epoch": [
+        0.07480204368385923,
+        0.10337955913314875,
+        0.11706619345580552,
+        0.14835790799828077,
+        0.15491219776931076,
+        0.15057715465101232,
+        0.15509717881103402,
+        0.1479750632430619,
+        0.16532628097226187,
+        0.1559428355077394
+      ]
+    },
+    "LSTM connected": {
+      "selected_epoch": 9,
+      "validation_ap_by_epoch": [
+        0.07824363759190342,
+        0.11803518979830861,
+        0.12743895636613695,
+        0.1492834361350437,
+        0.1536096847617406,
+        0.1631143758711614,
+        0.1633390303540302,
+        0.16082750908020327,
+        0.17213587383775703,
+        0.1666654524018181
+      ]
+    },
+    "LSTM nearby": {
+      "selected_epoch": 7,
+      "validation_ap_by_epoch": [
+        0.0798854378507389,
+        0.10802115663233895,
+        0.11663996406780035,
+        0.14607753846656302,
+        0.17222123516730434,
+        0.17639523009555677,
+        0.1898664455074261,
+        0.17836981234983057,
+        0.18958520620831282,
+        0.1884333619852213
+      ]
+    }
+  },
+  "evaluations": {
+    "validation": {
+      "Current state + occupancy": {
+        "average_precision": 0.10729940466582488,
+        "budgets": {
+          "1": {
+            "hits": 53,
+            "alerts": 477,
+            "precision": 0.1111111111111111,
+            "recall": 0.39552238805970147
+          },
+          "2": {
+            "hits": 72,
+            "alerts": 954,
+            "precision": 0.07547169811320754,
+            "recall": 0.5373134328358209
+          },
+          "3": {
+            "hits": 82,
+            "alerts": 1431,
+            "precision": 0.0573025856044724,
+            "recall": 0.6119402985074627
+          },
+          "5": {
+            "hits": 106,
+            "alerts": 2382,
+            "precision": 0.04450041981528128,
+            "recall": 0.7910447761194029
+          }
+        }
+      },
+      "Occupancy only": {
+        "average_precision": 0.10729940466582488,
+        "budgets": {
+          "1": {
+            "hits": 53,
+            "alerts": 477,
+            "precision": 0.1111111111111111,
+            "recall": 0.39552238805970147
+          },
+          "2": {
+            "hits": 72,
+            "alerts": 954,
+            "precision": 0.07547169811320754,
+            "recall": 0.5373134328358209
+          },
+          "3": {
+            "hits": 82,
+            "alerts": 1431,
+            "precision": 0.0573025856044724,
+            "recall": 0.6119402985074627
+          },
+          "5": {
+            "hits": 106,
+            "alerts": 2382,
+            "precision": 0.04450041981528128,
+            "recall": 0.7910447761194029
+          }
+        }
+      },
+      "Historical hour of week": {
+        "average_precision": 0.19866644550103843,
+        "budgets": {
+          "1": {
+            "hits": 52,
+            "alerts": 477,
+            "precision": 0.1090146750524109,
+            "recall": 0.3880597014925373
+          },
+          "2": {
+            "hits": 76,
+            "alerts": 954,
+            "precision": 0.07966457023060797,
+            "recall": 0.5671641791044776
+          },
+          "3": {
+            "hits": 90,
+            "alerts": 1431,
+            "precision": 0.06289308176100629,
+            "recall": 0.6716417910447762
+          },
+          "5": {
+            "hits": 99,
+            "alerts": 2382,
+            "precision": 0.041561712846347604,
+            "recall": 0.7388059701492538
+          }
+        }
+      },
+      "Random": {
+        "average_precision": 0.017163475519477153,
+        "budgets": {
+          "1": {
+            "hits": 8,
+            "alerts": 477,
+            "precision": 0.016771488469601678,
+            "recall": 0.05970149253731343
+          },
+          "2": {
+            "hits": 15,
+            "alerts": 954,
+            "precision": 0.015723270440251572,
+            "recall": 0.11194029850746269
+          },
+          "3": {
+            "hits": 23,
+            "alerts": 1431,
+            "precision": 0.01607267645003494,
+            "recall": 0.17164179104477612
+          },
+          "5": {
+            "hits": 41,
+            "alerts": 2382,
+            "precision": 0.017212426532325777,
+            "recall": 0.30597014925373134
+          }
+        }
+      },
+      "Logistic local": {
+        "average_precision": 0.14870934774811395,
+        "budgets": {
+          "1": {
+            "hits": 46,
+            "alerts": 477,
+            "precision": 0.09643605870020965,
+            "recall": 0.34328358208955223
+          },
+          "2": {
+            "hits": 69,
+            "alerts": 954,
+            "precision": 0.07232704402515723,
+            "recall": 0.5149253731343284
+          },
+          "3": {
+            "hits": 89,
+            "alerts": 1431,
+            "precision": 0.06219426974143955,
+            "recall": 0.664179104477612
+          },
+          "5": {
+            "hits": 111,
+            "alerts": 2382,
+            "precision": 0.04659949622166247,
+            "recall": 0.8283582089552238
+          }
+        }
+      },
+      "LSTM local": {
+        "average_precision": 0.16532628097226187,
+        "budgets": {
+          "1": {
+            "hits": 48,
+            "alerts": 477,
+            "precision": 0.10062893081761007,
+            "recall": 0.3582089552238806
+          },
+          "2": {
+            "hits": 74,
+            "alerts": 954,
+            "precision": 0.07756813417190776,
+            "recall": 0.5522388059701493
+          },
+          "3": {
+            "hits": 96,
+            "alerts": 1431,
+            "precision": 0.06708595387840671,
+            "recall": 0.7164179104477612
+          },
+          "5": {
+            "hits": 115,
+            "alerts": 2382,
+            "precision": 0.04827875734676742,
+            "recall": 0.8582089552238806
+          }
+        }
+      },
+      "Logistic connected": {
+        "average_precision": 0.16204007071578838,
+        "budgets": {
+          "1": {
+            "hits": 49,
+            "alerts": 477,
+            "precision": 0.10272536687631027,
+            "recall": 0.3656716417910448
+          },
+          "2": {
+            "hits": 77,
+            "alerts": 954,
+            "precision": 0.08071278825995808,
+            "recall": 0.5746268656716418
+          },
+          "3": {
+            "hits": 96,
+            "alerts": 1431,
+            "precision": 0.06708595387840671,
+            "recall": 0.7164179104477612
+          },
+          "5": {
+            "hits": 117,
+            "alerts": 2382,
+            "precision": 0.0491183879093199,
+            "recall": 0.8731343283582089
+          }
+        }
+      },
+      "LSTM connected": {
+        "average_precision": 0.17213587383775703,
+        "budgets": {
+          "1": {
+            "hits": 52,
+            "alerts": 477,
+            "precision": 0.1090146750524109,
+            "recall": 0.3880597014925373
+          },
+          "2": {
+            "hits": 76,
+            "alerts": 954,
+            "precision": 0.07966457023060797,
+            "recall": 0.5671641791044776
+          },
+          "3": {
+            "hits": 96,
+            "alerts": 1431,
+            "precision": 0.06708595387840671,
+            "recall": 0.7164179104477612
+          },
+          "5": {
+            "hits": 121,
+            "alerts": 2382,
+            "precision": 0.05079764903442485,
+            "recall": 0.9029850746268657
+          }
+        }
+      },
+      "LSTM connected blackout": {
+        "average_precision": 0.17037930271244472,
+        "budgets": {
+          "1": {
+            "hits": 51,
+            "alerts": 477,
+            "precision": 0.1069182389937107,
+            "recall": 0.3805970149253731
+          },
+          "2": {
+            "hits": 77,
+            "alerts": 954,
+            "precision": 0.08071278825995808,
+            "recall": 0.5746268656716418
+          },
+          "3": {
+            "hits": 94,
+            "alerts": 1431,
+            "precision": 0.06568832983927324,
+            "recall": 0.7014925373134329
+          },
+          "5": {
+            "hits": 113,
+            "alerts": 2382,
+            "precision": 0.04743912678421495,
+            "recall": 0.8432835820895522
+          }
+        }
+      },
+      "Logistic nearby": {
+        "average_precision": 0.13713169873413944,
+        "budgets": {
+          "1": {
+            "hits": 51,
+            "alerts": 477,
+            "precision": 0.1069182389937107,
+            "recall": 0.3805970149253731
+          },
+          "2": {
+            "hits": 73,
+            "alerts": 954,
+            "precision": 0.07651991614255765,
+            "recall": 0.5447761194029851
+          },
+          "3": {
+            "hits": 85,
+            "alerts": 1431,
+            "precision": 0.0593990216631726,
+            "recall": 0.6343283582089553
+          },
+          "5": {
+            "hits": 109,
+            "alerts": 2382,
+            "precision": 0.04575986565910999,
+            "recall": 0.8134328358208955
+          }
+        }
+      },
+      "LSTM nearby": {
+        "average_precision": 0.1898664455074261,
+        "budgets": {
+          "1": {
+            "hits": 52,
+            "alerts": 477,
+            "precision": 0.1090146750524109,
+            "recall": 0.3880597014925373
+          },
+          "2": {
+            "hits": 75,
+            "alerts": 954,
+            "precision": 0.07861635220125786,
+            "recall": 0.5597014925373134
+          },
+          "3": {
+            "hits": 92,
+            "alerts": 1431,
+            "precision": 0.06429070580013976,
+            "recall": 0.6865671641791045
+          },
+          "5": {
+            "hits": 115,
+            "alerts": 2382,
+            "precision": 0.04827875734676742,
+            "recall": 0.8582089552238806
+          }
+        }
+      }
+    },
+    "test": {
+      "Current state + occupancy": {
+        "average_precision": 0.14749666036396505,
+        "budgets": {
+          "1": {
+            "hits": 56,
+            "alerts": 503,
+            "precision": 0.11133200795228629,
+            "recall": 0.3684210526315789
+          },
+          "2": {
+            "hits": 83,
+            "alerts": 1006,
+            "precision": 0.08250497017892644,
+            "recall": 0.5460526315789473
+          },
+          "3": {
+            "hits": 102,
+            "alerts": 1509,
+            "precision": 0.06759443339960239,
+            "recall": 0.6710526315789473
+          },
+          "5": {
+            "hits": 117,
+            "alerts": 2513,
+            "precision": 0.04655789892558695,
+            "recall": 0.7697368421052632
+          }
+        }
+      },
+      "Occupancy only": {
+        "average_precision": 0.14749666036396505,
+        "budgets": {
+          "1": {
+            "hits": 56,
+            "alerts": 503,
+            "precision": 0.11133200795228629,
+            "recall": 0.3684210526315789
+          },
+          "2": {
+            "hits": 83,
+            "alerts": 1006,
+            "precision": 0.08250497017892644,
+            "recall": 0.5460526315789473
+          },
+          "3": {
+            "hits": 102,
+            "alerts": 1509,
+            "precision": 0.06759443339960239,
+            "recall": 0.6710526315789473
+          },
+          "5": {
+            "hits": 117,
+            "alerts": 2513,
+            "precision": 0.04655789892558695,
+            "recall": 0.7697368421052632
+          }
+        }
+      },
+      "Historical hour of week": {
+        "average_precision": 0.2502608947190546,
+        "budgets": {
+          "1": {
+            "hits": 58,
+            "alerts": 503,
+            "precision": 0.11530815109343936,
+            "recall": 0.3815789473684211
+          },
+          "2": {
+            "hits": 86,
+            "alerts": 1006,
+            "precision": 0.08548707753479125,
+            "recall": 0.5657894736842105
+          },
+          "3": {
+            "hits": 103,
+            "alerts": 1509,
+            "precision": 0.0682571239231279,
+            "recall": 0.6776315789473685
+          },
+          "5": {
+            "hits": 114,
+            "alerts": 2513,
+            "precision": 0.04536410664544369,
+            "recall": 0.75
+          }
+        }
+      },
+      "Random": {
+        "average_precision": 0.018503570608091723,
+        "budgets": {
+          "1": {
+            "hits": 7,
+            "alerts": 503,
+            "precision": 0.013916500994035786,
+            "recall": 0.046052631578947366
+          },
+          "2": {
+            "hits": 14,
+            "alerts": 1006,
+            "precision": 0.013916500994035786,
+            "recall": 0.09210526315789473
+          },
+          "3": {
+            "hits": 23,
+            "alerts": 1509,
+            "precision": 0.015241882041086813,
+            "recall": 0.1513157894736842
+          },
+          "5": {
+            "hits": 40,
+            "alerts": 2513,
+            "precision": 0.01591723040191007,
+            "recall": 0.2631578947368421
+          }
+        }
+      },
+      "Logistic local": {
+        "average_precision": 0.17238687705085826,
+        "budgets": {
+          "1": {
+            "hits": 68,
+            "alerts": 503,
+            "precision": 0.13518886679920478,
+            "recall": 0.4473684210526316
+          },
+          "2": {
+            "hits": 89,
+            "alerts": 1006,
+            "precision": 0.08846918489065607,
+            "recall": 0.5855263157894737
+          },
+          "3": {
+            "hits": 108,
+            "alerts": 1509,
+            "precision": 0.07157057654075547,
+            "recall": 0.7105263157894737
+          },
+          "5": {
+            "hits": 128,
+            "alerts": 2513,
+            "precision": 0.050935137286112216,
+            "recall": 0.8421052631578947
+          }
+        }
+      },
+      "LSTM local": {
+        "average_precision": 0.21044572352310198,
+        "budgets": {
+          "1": {
+            "hits": 59,
+            "alerts": 503,
+            "precision": 0.1172962226640159,
+            "recall": 0.3881578947368421
+          },
+          "2": {
+            "hits": 90,
+            "alerts": 1006,
+            "precision": 0.08946322067594434,
+            "recall": 0.5921052631578947
+          },
+          "3": {
+            "hits": 110,
+            "alerts": 1509,
+            "precision": 0.0728959575878065,
+            "recall": 0.7236842105263158
+          },
+          "5": {
+            "hits": 135,
+            "alerts": 2513,
+            "precision": 0.05372065260644648,
+            "recall": 0.8881578947368421
+          }
+        }
+      },
+      "Logistic connected": {
+        "average_precision": 0.15767079168364104,
+        "budgets": {
+          "1": {
+            "hits": 59,
+            "alerts": 503,
+            "precision": 0.1172962226640159,
+            "recall": 0.3881578947368421
+          },
+          "2": {
+            "hits": 84,
+            "alerts": 1006,
+            "precision": 0.08349900596421471,
+            "recall": 0.5526315789473685
+          },
+          "3": {
+            "hits": 105,
+            "alerts": 1509,
+            "precision": 0.06958250497017893,
+            "recall": 0.6907894736842105
+          },
+          "5": {
+            "hits": 128,
+            "alerts": 2513,
+            "precision": 0.050935137286112216,
+            "recall": 0.8421052631578947
+          }
+        }
+      },
+      "LSTM connected": {
+        "average_precision": 0.20367228915597418,
+        "budgets": {
+          "1": {
+            "hits": 57,
+            "alerts": 503,
+            "precision": 0.11332007952286283,
+            "recall": 0.375
+          },
+          "2": {
+            "hits": 88,
+            "alerts": 1006,
+            "precision": 0.0874751491053678,
+            "recall": 0.5789473684210527
+          },
+          "3": {
+            "hits": 111,
+            "alerts": 1509,
+            "precision": 0.073558648111332,
+            "recall": 0.7302631578947368
+          },
+          "5": {
+            "hits": 136,
+            "alerts": 2513,
+            "precision": 0.05411858336649423,
+            "recall": 0.8947368421052632
+          }
+        }
+      },
+      "LSTM connected blackout": {
+        "average_precision": 0.20572623016448338,
+        "budgets": {
+          "1": {
+            "hits": 53,
+            "alerts": 503,
+            "precision": 0.10536779324055666,
+            "recall": 0.34868421052631576
+          },
+          "2": {
+            "hits": 89,
+            "alerts": 1006,
+            "precision": 0.08846918489065607,
+            "recall": 0.5855263157894737
+          },
+          "3": {
+            "hits": 110,
+            "alerts": 1509,
+            "precision": 0.0728959575878065,
+            "recall": 0.7236842105263158
+          },
+          "5": {
+            "hits": 134,
+            "alerts": 2513,
+            "precision": 0.053322721846398725,
+            "recall": 0.881578947368421
+          }
+        }
+      },
+      "Logistic nearby": {
+        "average_precision": 0.18044699591516225,
+        "budgets": {
+          "1": {
+            "hits": 61,
+            "alerts": 503,
+            "precision": 0.12127236580516898,
+            "recall": 0.40131578947368424
+          },
+          "2": {
+            "hits": 91,
+            "alerts": 1006,
+            "precision": 0.09045725646123261,
+            "recall": 0.5986842105263158
+          },
+          "3": {
+            "hits": 114,
+            "alerts": 1509,
+            "precision": 0.07554671968190854,
+            "recall": 0.75
+          },
+          "5": {
+            "hits": 132,
+            "alerts": 2513,
+            "precision": 0.05252686032630322,
+            "recall": 0.868421052631579
+          }
+        }
+      },
+      "LSTM nearby": {
+        "average_precision": 0.2621489111776042,
+        "budgets": {
+          "1": {
+            "hits": 64,
+            "alerts": 503,
+            "precision": 0.1272365805168986,
+            "recall": 0.42105263157894735
+          },
+          "2": {
+            "hits": 95,
+            "alerts": 1006,
+            "precision": 0.09443339960238568,
+            "recall": 0.625
+          },
+          "3": {
+            "hits": 111,
+            "alerts": 1509,
+            "precision": 0.073558648111332,
+            "recall": 0.7302631578947368
+          },
+          "5": {
+            "hits": 135,
+            "alerts": 2513,
+            "precision": 0.05372065260644648,
+            "recall": 0.8881578947368421
+          }
+        }
+      }
+    }
+  },
+  "paired_recall_intervals": {
+    "validation": {
+      "days": 20,
+      "usable_draws": 5000,
+      "contrasts": {
+        "Logistic connected minus local": {
+          "recall_difference": 0.05223880597014925,
+          "ci95": [
+            0.0,
+            0.1
+          ]
+        },
+        "Logistic connected minus nearby": {
+          "recall_difference": 0.08208955223880597,
+          "ci95": [
+            0.0,
+            0.14966836734693864
+          ]
+        },
+        "LSTM connected minus local": {
+          "recall_difference": 0.0,
+          "ci95": [
+            -0.04878048780487805,
+            0.05172733077905487
+          ]
+        },
+        "LSTM connected minus nearby": {
+          "recall_difference": 0.029850746268656716,
+          "ci95": [
+            -0.02097902097902098,
+            0.07627118644067797
+          ]
+        }
+      }
+    },
+    "test": {
+      "days": 21,
+      "usable_draws": 5000,
+      "contrasts": {
+        "Logistic connected minus local": {
+          "recall_difference": -0.019736842105263157,
+          "ci95": [
+            -0.06741745364306886,
+            0.03636695421366949
+          ]
+        },
+        "Logistic connected minus nearby": {
+          "recall_difference": -0.05921052631578947,
+          "ci95": [
+            -0.125,
+            0.013335570469798627
+          ]
+        },
+        "LSTM connected minus local": {
+          "recall_difference": 0.006578947368421052,
+          "ci95": [
+            -0.03184713375796178,
+            0.05298138671483041
+          ]
+        },
+        "LSTM connected minus nearby": {
+          "recall_difference": 0.0,
+          "ci95": [
+            -0.04316546762589928,
+            0.04294478527607362
+          ]
+        }
+      }
+    }
+  },
+  "issue_time_evaluations": {
+    "validation": {
+      "Current state + occupancy": {
+        "hits": 81,
+        "alerts": 1437,
+        "unscorable_alerts": 26,
+        "recall_observed_onsets": 0.6044776119402985,
+        "precision_scorable_alerts": 0.057406094968107724
+      },
+      "Occupancy only": {
+        "hits": 81,
+        "alerts": 1437,
+        "unscorable_alerts": 26,
+        "recall_observed_onsets": 0.6044776119402985,
+        "precision_scorable_alerts": 0.057406094968107724
+      },
+      "Historical hour of week": {
+        "hits": 89,
+        "alerts": 1437,
+        "unscorable_alerts": 42,
+        "recall_observed_onsets": 0.664179104477612,
+        "precision_scorable_alerts": 0.06379928315412187
+      },
+      "Random": {
+        "hits": 21,
+        "alerts": 1437,
+        "unscorable_alerts": 34,
+        "recall_observed_onsets": 0.15671641791044777,
+        "precision_scorable_alerts": 0.01496792587312901
+      },
+      "Logistic local": {
+        "hits": 87,
+        "alerts": 1437,
+        "unscorable_alerts": 40,
+        "recall_observed_onsets": 0.6492537313432836,
+        "precision_scorable_alerts": 0.06227630637079456
+      },
+      "LSTM local": {
+        "hits": 94,
+        "alerts": 1437,
+        "unscorable_alerts": 49,
+        "recall_observed_onsets": 0.7014925373134329,
+        "precision_scorable_alerts": 0.06772334293948126
+      },
+      "Logistic connected": {
+        "hits": 95,
+        "alerts": 1437,
+        "unscorable_alerts": 41,
+        "recall_observed_onsets": 0.7089552238805971,
+        "precision_scorable_alerts": 0.0680515759312321
+      },
+      "LSTM connected": {
+        "hits": 95,
+        "alerts": 1437,
+        "unscorable_alerts": 41,
+        "recall_observed_onsets": 0.7089552238805971,
+        "precision_scorable_alerts": 0.0680515759312321
+      },
+      "LSTM connected blackout": {
+        "hits": 92,
+        "alerts": 1437,
+        "unscorable_alerts": 38,
+        "recall_observed_onsets": 0.6865671641791045,
+        "precision_scorable_alerts": 0.06576125804145819
+      },
+      "Logistic nearby": {
+        "hits": 84,
+        "alerts": 1437,
+        "unscorable_alerts": 43,
+        "recall_observed_onsets": 0.6268656716417911,
+        "precision_scorable_alerts": 0.06025824964131994
+      },
+      "LSTM nearby": {
+        "hits": 89,
+        "alerts": 1437,
+        "unscorable_alerts": 52,
+        "recall_observed_onsets": 0.664179104477612,
+        "precision_scorable_alerts": 0.06425992779783393
+      }
+    },
+    "test": {
+      "Current state + occupancy": {
+        "hits": 102,
+        "alerts": 1512,
+        "unscorable_alerts": 39,
+        "recall_observed_onsets": 0.6710526315789473,
+        "precision_scorable_alerts": 0.06924643584521385
+      },
+      "Occupancy only": {
+        "hits": 102,
+        "alerts": 1512,
+        "unscorable_alerts": 39,
+        "recall_observed_onsets": 0.6710526315789473,
+        "precision_scorable_alerts": 0.06924643584521385
+      },
+      "Historical hour of week": {
+        "hits": 103,
+        "alerts": 1512,
+        "unscorable_alerts": 51,
+        "recall_observed_onsets": 0.6776315789473685,
+        "precision_scorable_alerts": 0.07049965776865161
+      },
+      "Random": {
+        "hits": 22,
+        "alerts": 1512,
+        "unscorable_alerts": 60,
+        "recall_observed_onsets": 0.14473684210526316,
+        "precision_scorable_alerts": 0.015151515151515152
+      },
+      "Logistic local": {
+        "hits": 108,
+        "alerts": 1512,
+        "unscorable_alerts": 50,
+        "recall_observed_onsets": 0.7105263157894737,
+        "precision_scorable_alerts": 0.07387140902872777
+      },
+      "LSTM local": {
+        "hits": 110,
+        "alerts": 1512,
+        "unscorable_alerts": 49,
+        "recall_observed_onsets": 0.7236842105263158,
+        "precision_scorable_alerts": 0.07518796992481203
+      },
+      "Logistic connected": {
+        "hits": 104,
+        "alerts": 1512,
+        "unscorable_alerts": 70,
+        "recall_observed_onsets": 0.6842105263157895,
+        "precision_scorable_alerts": 0.07212205270457697
+      },
+      "LSTM connected": {
+        "hits": 110,
+        "alerts": 1512,
+        "unscorable_alerts": 60,
+        "recall_observed_onsets": 0.7236842105263158,
+        "precision_scorable_alerts": 0.07575757575757576
+      },
+      "LSTM connected blackout": {
+        "hits": 110,
+        "alerts": 1512,
+        "unscorable_alerts": 50,
+        "recall_observed_onsets": 0.7236842105263158,
+        "precision_scorable_alerts": 0.07523939808481532
+      },
+      "Logistic nearby": {
+        "hits": 114,
+        "alerts": 1512,
+        "unscorable_alerts": 53,
+        "recall_observed_onsets": 0.75,
+        "precision_scorable_alerts": 0.07813570938999315
+      },
+      "LSTM nearby": {
+        "hits": 111,
+        "alerts": 1512,
+        "unscorable_alerts": 45,
+        "recall_observed_onsets": 0.7302631578947368,
+        "precision_scorable_alerts": 0.07566462167689161
+      }
+    }
+  }
+}

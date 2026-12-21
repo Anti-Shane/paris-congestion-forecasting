@@ -1,0 +1,30 @@
+# One-hour congestion warnings in northern Paris
+
+Can traffic measurements from connected roads improve warnings about new congestion if a reviewer can check three roads an hour? This project replays hourly permanent-detector data near Porte d’Aubervilliers and compares a PyTorch LSTM and logistic regression with the same six-hour inputs.
+
+## Results
+
+The chronological test set contains 152 observed onsets, 503 scored hours, and 19 roads. The connected LSTM catches **111–113** onsets across three seeds. The local and nearby-road LSTMs each catch 110–111, and every paired 95% recall-difference interval includes zero. Nearby-road logistic regression catches 114, and nearby-road LSTM leads on average precision (0.252–0.263). The [results note](HELDOUT_RESULTS.md) explains the missing week, alert precision, and the issue-time sensitivity check.
+
+- [Metrics by model and seed](report/heldout/metrics.csv)
+- [Paired uncertainty estimates](report/heldout/recall_intervals.csv)
+- [Evaluation protocol](REPORT_WORKFLOW.md)
+- [Example prediction hour](report/heldout/replay_events.csv)
+
+## Reproduce
+
+Use Python 3.12. This repository includes the training and test snapshots and their query/checksum manifests. The published runs used Apple Silicon MPS. CPU and CUDA are also supported.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+for seed in 7 23 37; do
+  python experiment.py --test-data data/test.csv.gz --seed "$seed" --out "runs/reproduced-$seed"
+done
+python render_results.py --run runs/reproduced-7 --fold test --out report/reproduced-heldout
+```
+
+Source data: Ville de Paris, Direction de la Voirie et des Déplacements, [Comptage routier – Données trafic issues des capteurs permanents](https://opendata.paris.fr/explore/dataset/comptages-routiers-permanents/), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The archived `data/*.csv.json` files record the original export queries.
+
+This is a course-project case study. Shane Tao coordinated the project and took responsibility for its experimental workflow and results. Codex assisted with implementation, analysis and writing.
