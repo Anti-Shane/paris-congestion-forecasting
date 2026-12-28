@@ -11,6 +11,16 @@ The chronological test set contains 152 observed onsets, 503 scored hours, and 1
 - [Evaluation protocol](REPORT_WORKFLOW.md)
 - [Example prediction hour](report/heldout/replay_events.csv)
 
+## Exploratory time-order control
+
+We retrained the connected LSTM at the same three seeds after shuffling the first five steps of each six-hour sequence. The latest hour stays in place. Across seeds, the control caught 115–118 onsets at three alerts per hour, compared with 111–113 in chronological order. Held-out average precision declined for each matched seed. The control was designed after observing the primary test and uses the same held-out dates, so the apparent fixed-budget gains warrant independent evaluation. Explicit calendar features travel with each shuffled step.
+
+[Recorded runs](runs/temporal-shuffle/summary.json)
+
+```bash
+python temporal_ablation.py --out runs/reproduced-temporal-shuffle
+```
+
 ## Reproduce
 
 Use Python 3.12. This repository includes the training and test snapshots and their query/checksum manifests. The published runs used Apple Silicon MPS. CPU and CUDA are also supported.
