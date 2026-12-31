@@ -1,6 +1,6 @@
 # 巴黎交通預警｜從一個小時讀懂 LSTM
 
-**先做一個決定。** 2026 年 11 月 10 日巴黎時間 23:00，你只有時間看三個路段。打開[作品集回放](https://shane-tao-research.oddbasin512.chatgpt.site/paris-traffic.html#hour-replay)，先用「Target road only」，再切換到「Connected roads」。記下第三名的路段編號。午夜後揭曉的壅塞事件共有四個，兩種模型都抓到兩個。請找出被換進、換出的兩條路。
+**先做一個決定。** 2026 年 11 月 10 日巴黎時間 23:00，你只有時間看三個路段。打開[作品集回放](https://portfolio.chang-kong.xyz/paris-traffic#hour-replay)，先用「Target road only」，再切換到「Connected roads」。記下第三名的路段編號。午夜後揭曉的壅塞事件共有四個，兩種模型都抓到兩個。請找出被換進、換出的兩條路。
 
 > 想一想，同樣抓到兩個事件，如果某一條路的壅塞處理成本更高，兩張清單的營運價值還會相同嗎？這個專案的每個壅塞事件權重相同。報告的命中數回答的是這個具體設定下的問題。
 

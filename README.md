@@ -10,7 +10,7 @@ The chronological test set contains 152 observed onsets, 503 scored hours, and 1
 - [Paired uncertainty estimates](report/heldout/recall_intervals.csv)
 - [Evaluation protocol](REPORT_WORKFLOW.md)
 - [Example prediction hour](report/heldout/replay_events.csv)
-- [Interactive replay](https://shane-tao-research.oddbasin512.chatgpt.site/paris-traffic.html#hour-replay) and [中文學習筆記](DL_WALKTHROUGH_ZH.md)
+- [Interactive replay](https://portfolio.chang-kong.xyz/paris-traffic#hour-replay) and [中文學習筆記](DL_WALKTHROUGH_ZH.md)
 
 ## Exploratory time-order control
 
