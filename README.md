@@ -10,6 +10,7 @@ The chronological test set contains 152 observed onsets, 503 scored hours, and 1
 - [Paired uncertainty estimates](report/heldout/recall_intervals.csv)
 - [Evaluation protocol](REPORT_WORKFLOW.md)
 - [Example prediction hour](report/heldout/replay_events.csv)
+- [Interactive replay](https://shane-tao-research.oddbasin512.chatgpt.site/paris-traffic.html#hour-replay) and [中文學習筆記](DL_WALKTHROUGH_ZH.md)
 
 ## Exploratory time-order control
 
@@ -20,6 +21,27 @@ We retrained the connected LSTM at the same three seeds after shuffling the firs
 ```bash
 python temporal_ablation.py --out runs/reproduced-temporal-shuffle
 ```
+
+## Operational replay
+
+The replay applies an hourly alert budget before joining the later outcomes. A fresh batch with an unavailable model uses training-only historical rates. If the batch misses an illustrative five-minute decision deadline, neither scoring policy acts on that hour. The archive has no measured delivery timestamps, so the test uses simulated batch delivery and model availability.
+
+| Scenario | Observed onsets caught | Alerts | Unknown outcomes |
+| --- | ---: | ---: | ---: |
+| [On-time batch, nearby logistic](runs/shadow-nearby/summary.json) | 114 | 1,512 | 53 |
+| [On-time batch, historical fallback](runs/shadow-fallback/summary.json) | 103 | 1,512 | 51 |
+| [On-time batch, connected LSTM at seed 7](runs/shadow-lstm/summary.json) | 111 | 1,512 | 51 |
+| [Batch delayed by 15 minutes](runs/shadow-late/summary.json) | 0 | 0 | 0 |
+
+```bash
+python shadow_replay.py --out runs/reproduced-shadow-nearby
+python shadow_replay.py --out runs/reproduced-shadow-fallback --model-unavailable
+python shadow_replay.py --out runs/reproduced-shadow-late --delivery-lag-minutes 15
+python shadow_replay.py --out runs/reproduced-shadow-lstm --primary connected-lstm \
+  --checkpoint runs/heldout-seed7/lstm_connected.pt
+```
+
+Each completed run writes the hourly decisions, alerts, and outcome audit to three CSVs, and records the input hashes, replay settings, and metrics in `summary.json`. A live trial would need a timely feed and a new evaluation period.
 
 ## Reproduce
 

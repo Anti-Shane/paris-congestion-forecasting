@@ -121,7 +121,7 @@ def score_issue_time(labels, times, scores):
     }
 
 
-def baseline_scores(examples, evaluation_names):
+def historical_scores(examples):
     train = examples.folds["train"]
     _, arc_index = np.unique(examples.arcs, return_inverse=True)
     buckets = arc_index * 168 + examples.paris_hour_of_week
@@ -129,6 +129,11 @@ def baseline_scores(examples, evaluation_names):
     hits = np.bincount(buckets[train], weights=examples.labels[train], minlength=len(counts))
     train_rate = examples.labels[train].mean()
     historical = (hits + HISTORICAL_PRIOR_WEIGHT * train_rate) / (counts + HISTORICAL_PRIOR_WEIGHT)
+    return historical[buckets]
+
+
+def baseline_scores(examples, evaluation_names):
+    historical = historical_scores(examples)
     # Keep absent readings below every observed one and retain a common candidate pool.
     absent_score = np.finfo(examples.last_occupancy.dtype).min
     occupancy = np.where(examples.occupancy_observed, examples.last_occupancy, absent_score)
@@ -144,10 +149,19 @@ def baseline_scores(examples, evaluation_names):
         scores[fold] = {
             "Current state + occupancy": examples.state[mask] * 100 + examples.last_occupancy[mask],
             "Occupancy only": occupancy[mask],
-            "Historical hour of week": historical[buckets[mask]],
+            "Historical hour of week": historical[mask],
             "Random": random_scores,
         }
     return scores
+
+
+def fit_logistic(flattened, train, labels):
+    train_labels = labels[train]
+    pos_weight = np.sqrt((len(train_labels) - train_labels.sum()) / train_labels.sum())
+    model = LogisticRegression(C=1, max_iter=500, class_weight={0: 1.0, 1: pos_weight})
+    with threadpool_limits(limits=4):
+        model.fit(flattened[train], train_labels)
+    return model
 
 
 def paired_recall_intervals(labels, dates, ranks):
@@ -234,9 +248,7 @@ def main():
     for context in CONTEXTS:
         x = examples.inputs(context)
         flattened = x.reshape(len(x), -1)
-        baseline = LogisticRegression(C=1, max_iter=500, class_weight={0: 1.0, 1: pos_weight})
-        with threadpool_limits(limits=4):
-            baseline.fit(flattened[train], train_labels)
+        baseline = fit_logistic(flattened, train, examples.labels)
         name = f"LSTM {context}"
         model, notes = fit_lstm(x, examples, args, device, pos_weight, args.out / f"lstm_{context}.pt")
         summary["models"][name] = notes

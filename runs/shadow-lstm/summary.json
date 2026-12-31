@@ -1,0 +1,31 @@
+{
+  "mode": "historical_replay_with_simulated_delivery",
+  "primary": "connected-lstm",
+  "scorer": "connected_lstm",
+  "budget": 3,
+  "simulated_model_unavailable": false,
+  "simulated_delivery_lag_minutes": 0,
+  "decision_deadline_minutes": 5,
+  "scheduled_issue_hours": 672,
+  "decision_reasons": {
+    "scored": 504,
+    "no_eligible_archive_candidates": 168
+  },
+  "archive_eligible_road_hours": 8535,
+  "visible_road_hours": 8535,
+  "pilot_data_sha256": "f87e7ab3e05f0821682a3c186326fd14ca4db1179935848afdb4a2ccd7f5a051",
+  "test_data_sha256": "7c25511a0e8c76af739dad7ac34c2b93f50f0fc01081b57542aa0ce63dccb599",
+  "checkpoint_sha256": "162454ea75b753f0fad35e4ad0eaf82ccd5e55d68d9f29b3ff9eef89c2150c9d",
+  "metrics": {
+    "observed_onsets": 152,
+    "hits": 111,
+    "alerts": 1512,
+    "unscorable_alerts": 51,
+    "recall_observed_onsets": 0.7302631578947368,
+    "precision_scorable_alerts": 0.07597535934291581,
+    "precision_bounds": [
+      0.07341269841269842,
+      0.10714285714285714
+    ]
+  }
+}

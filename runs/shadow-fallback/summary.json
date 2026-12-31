@@ -1,0 +1,31 @@
+{
+  "mode": "historical_replay_with_simulated_delivery",
+  "primary": "nearby-logistic",
+  "scorer": "historical_rate",
+  "budget": 3,
+  "simulated_model_unavailable": true,
+  "simulated_delivery_lag_minutes": 0,
+  "decision_deadline_minutes": 5,
+  "scheduled_issue_hours": 672,
+  "decision_reasons": {
+    "model_unavailable": 504,
+    "no_eligible_archive_candidates": 168
+  },
+  "archive_eligible_road_hours": 8535,
+  "visible_road_hours": 8535,
+  "pilot_data_sha256": "f87e7ab3e05f0821682a3c186326fd14ca4db1179935848afdb4a2ccd7f5a051",
+  "test_data_sha256": "7c25511a0e8c76af739dad7ac34c2b93f50f0fc01081b57542aa0ce63dccb599",
+  "checkpoint_sha256": null,
+  "metrics": {
+    "observed_onsets": 152,
+    "hits": 103,
+    "alerts": 1512,
+    "unscorable_alerts": 51,
+    "recall_observed_onsets": 0.6776315789473685,
+    "precision_scorable_alerts": 0.07049965776865161,
+    "precision_bounds": [
+      0.06812169312169312,
+      0.10185185185185185
+    ]
+  }
+}
